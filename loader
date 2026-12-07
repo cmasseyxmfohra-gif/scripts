@@ -1,0 +1,36 @@
+local P = "https://api.polsec.net/loader/e8bfba09184aa65e/"
+
+local UNIVERSAL = P .. "d0ff09caf189821f"
+
+local GAMES = {
+    [18642421777]        = P .. "68e09ca5a7726a39",
+    [16472538603]        = P .. "68e09ca5a7726a39",
+    [106580416109883]    = P .. "68e09ca5a7726a39",
+    [128899661081075]    = P .. "68e09ca5a7726a39",
+    [126509999114328]    = P .. "a766fccf3586b62e",
+    [79546208627805]     = P .. "a766fccf3586b62e",
+    [137269396533485]    = P .. "75dc4e168a78489d",
+    [78438427735992]     = P .. "75dc4e168a78489d",
+    [138505112166361]    = P .. "75dc4e168a78489d",
+    [130700367963690]      = P .. "56a0ff7a5acee29d",
+}
+
+local env = (getgenv and getgenv()) or _G
+if env.NazuroLoaderBusy then return end
+env.NazuroLoaderBusy = true
+
+local function run(url)
+    local ok, src = pcall(game.HttpGet, game, url, true)
+    if not ok or type(src) ~= "string" or #src < 50 then return false end
+    local fn = loadstring(src)
+    if not fn then return false end
+    task.spawn(fn) -- the obfuscated chunks can block, so never run them inline
+    return true
+end
+
+local url = GAMES[game.PlaceId] or UNIVERSAL
+if not run(url) and url ~= UNIVERSAL then
+    run(UNIVERSAL)
+end
+
+task.delay(5, function() env.NazuroLoaderBusy = nil end)
