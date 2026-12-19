@@ -13,30 +13,38 @@ local ID = {
     fias      = P .. "fbec05ab0276657f",
 }
 
--- every place a game uses (main place + lobbies / match / gym / park places)
+-- by game (universe) id: every place of a game shares it (main place, lobbies, gyms, parks, plaza, match servers),
+-- so new or unlisted places still get the right script. Checked against Roblox's API on 2026-12-19.
+local UNIVERSES = {
+    [10737656087] = ID.bronx,     -- THA BRONX 3
+    [5674379281]  = ID.bronx,     -- older Bronx places (18642421777, 16472538603)
+    [8842026570]  = ID.bronx,     -- RP Servers (106580416109883)
+    [7326934954]  = ID.nights99,  -- 99 Nights in the Forest
+    [7529591378]  = ID.practical, -- Practical Basketball (main 80681221431821, gym, park, plaza, build creator...)
+    [6858584271]  = ID.philly,    -- Philly Streetz 2
+    [4931927012]  = ID.legends,   -- Basketball Legends
+    [10769552054] = ID.urban,     -- Urban Reload
+    [6061766680]  = ID.fias,      -- Fight in a School
+}
+
+-- by place id, in case a game ever moves a place to another universe
 local GAMES = {
     -- Tha Bronx
-    [10737656087] = ID.bronx, [18642421777] = ID.bronx, [16472538603] = ID.bronx,
-    [106580416109883] = ID.bronx, [128899661081075] = ID.bronx,
+    [128899661081075] = ID.bronx, [18642421777] = ID.bronx, [16472538603] = ID.bronx, [106580416109883] = ID.bronx,
     -- 99 Nights in the Forest
     [79546208627805] = ID.nights99, [126509999114328] = ID.nights99,
-    -- Practical Basketball (main, build creator, private gym, park, other modes)
-    [7529591378] = ID.practical, [137269396533485] = ID.practical, [119587547774646] = ID.practical,
+    -- Practical Basketball (main, private gym, park, plaza, other modes)
+    [80681221431821] = ID.practical, [137269396533485] = ID.practical, [119587547774646] = ID.practical,
     [115491614485922] = ID.practical, [78438427735992] = ID.practical, [138505112166361] = ID.practical,
-    -- Philly Streets
+    [115776365257536] = ID.practical,
+    -- Philly Streetz 2
     [130700367963690] = ID.philly,
     -- Basketball Legends
-    [4931927012] = ID.legends, [14386691987] = ID.legends,
+    [14259168147] = ID.legends, [14386691987] = ID.legends,
     -- Urban Reload
     [84448037861644] = ID.urban,
     -- Fight in a School
     [17698425045] = ID.fias, [118758941554698] = ID.fias, [86098085533596] = ID.fias,
-}
-
--- same game, place we did not list: match by game (universe) id
-local UNIVERSES = {
-    [4931927012] = ID.legends,
-    [6061766680] = ID.fias,
 }
 
 local env = (getgenv and getgenv()) or _G
@@ -52,7 +60,7 @@ local function run(url)
     return true
 end
 
-local url = GAMES[game.PlaceId] or UNIVERSES[game.GameId] or UNIVERSAL
+local url = UNIVERSES[game.GameId] or GAMES[game.PlaceId] or UNIVERSAL
 if not run(url) and url ~= UNIVERSAL then
     run(UNIVERSAL)
 end
