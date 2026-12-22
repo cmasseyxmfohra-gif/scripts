@@ -11,6 +11,7 @@ local ID = {
     legends   = P .. "7994e294808dd144",
     urban     = P .. "5514f8324318a747",
     fias      = P .. "fbec05ab0276657f",
+    combat    = P .. "f63715dedef387da",
 }
 
 -- by game (universe) id: every place of a game shares it (main place, lobbies, gyms, parks, plaza, match servers),
@@ -25,6 +26,7 @@ local UNIVERSES = {
     [4931927012]  = ID.legends,   -- Basketball Legends
     [10769552054] = ID.urban,     -- Urban Reload
     [6061766680]  = ID.fias,      -- Fight in a School
+    [1390601379]  = ID.combat,    -- Combat Warriors
 }
 
 -- by place id, in case a game ever moves a place to another universe
@@ -45,6 +47,8 @@ local GAMES = {
     [84448037861644] = ID.urban,
     -- Fight in a School
     [17698425045] = ID.fias, [118758941554698] = ID.fias, [86098085533596] = ID.fias,
+    -- Combat Warriors (main, beginners)
+    [4282985734] = ID.combat, [11979315221] = ID.combat,
 }
 
 local env = (getgenv and getgenv()) or _G
