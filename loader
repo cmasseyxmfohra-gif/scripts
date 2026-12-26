@@ -2,7 +2,6 @@ local P = "https://api.polsec.net/loader/e8bfba09184aa65e/"
 
 local UNIVERSAL = P .. "d0ff09caf189821f"
 
--- script ids (free project)
 local ID = {
     bronx     = P .. "68e09ca5a7726a39",
     nights99  = P .. "a766fccf3586b62e",
@@ -12,43 +11,35 @@ local ID = {
     urban     = P .. "5514f8324318a747",
     fias      = P .. "fbec05ab0276657f",
     combat    = P .. "f63715dedef387da",
+    realistic = "https://api.polsec.net/loader/60de00b1af75282f/352a495cb1bdf3d7",
 }
 
--- by game (universe) id: every place of a game shares it (main place, lobbies, gyms, parks, plaza, match servers),
--- so new or unlisted places still get the right script. Checked against Roblox's API on 2026-12-19.
 local UNIVERSES = {
-    [10737656087] = ID.bronx,     -- THA BRONX 3
-    [5674379281]  = ID.bronx,     -- older Bronx places (18642421777, 16472538603)
-    [8842026570]  = ID.bronx,     -- RP Servers (106580416109883)
-    [7326934954]  = ID.nights99,  -- 99 Nights in the Forest
-    [7529591378]  = ID.practical, -- Practical Basketball (main 80681221431821, gym, park, plaza, build creator...)
-    [6858584271]  = ID.philly,    -- Philly Streetz 2
-    [4931927012]  = ID.legends,   -- Basketball Legends
-    [10769552054] = ID.urban,     -- Urban Reload
-    [6061766680]  = ID.fias,      -- Fight in a School
-    [1390601379]  = ID.combat,    -- Combat Warriors
+    [10737656087] = ID.bronx,
+    [5674379281]  = ID.bronx,
+    [8842026570]  = ID.bronx,
+    [7326934954]  = ID.nights99,
+    [7529591378]  = ID.practical,
+    [6858584271]  = ID.philly,
+    [4931927012]  = ID.legends,
+    [10769552054] = ID.urban,
+    [6061766680]  = ID.fias,
+    [1390601379]  = ID.combat,
+    [10790049527] = ID.realistic,
 }
 
--- by place id, in case a game ever moves a place to another universe
 local GAMES = {
-    -- Tha Bronx
     [128899661081075] = ID.bronx, [18642421777] = ID.bronx, [16472538603] = ID.bronx, [106580416109883] = ID.bronx,
-    -- 99 Nights in the Forest
     [79546208627805] = ID.nights99, [126509999114328] = ID.nights99,
-    -- Practical Basketball (main, private gym, park, plaza, other modes)
     [80681221431821] = ID.practical, [137269396533485] = ID.practical, [119587547774646] = ID.practical,
     [115491614485922] = ID.practical, [78438427735992] = ID.practical, [138505112166361] = ID.practical,
     [115776365257536] = ID.practical,
-    -- Philly Streetz 2
     [130700367963690] = ID.philly,
-    -- Basketball Legends
     [14259168147] = ID.legends, [14386691987] = ID.legends,
-    -- Urban Reload
     [84448037861644] = ID.urban,
-    -- Fight in a School
     [17698425045] = ID.fias, [118758941554698] = ID.fias, [86098085533596] = ID.fias,
-    -- Combat Warriors (main, beginners)
     [4282985734] = ID.combat, [11979315221] = ID.combat,
+    [72035145778779] = ID.realistic, [134449897209783] = ID.realistic,
 }
 
 local env = (getgenv and getgenv()) or _G
