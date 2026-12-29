@@ -1,1 +1,1 @@
-loadstring(game:HttpGet("https://flowauth.net/v1/loaders/334a0c715acc4e61c71e0796ed690bde.lua"))()
+loadstring(game:HttpGet("https://api.polsec.net/loader/60de00b1af75282f/352a495cb1bdf3d7", true))()
