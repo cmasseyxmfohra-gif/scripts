@@ -1,1 +1,60 @@
-loadstring(game:HttpGet("https://flowauth.net/v1/loaders/bbdf9f9cb982879da2731b75fd9e0495.lua"))()
+local REPO = "https://raw.githubusercontent.com/cmasseyxmfohra-gif/scripts/refs/heads/main/"
+local UNIVERSAL = "universal"
+
+local UNIVERSES = {
+    [7529591378] = "practical",
+    [10790049527] = "realstic",
+    [4867590571] = "motion",
+    [4931927012] = "legends",
+    [10771959469] = "clamity",
+    [6061766680] = "fisa",
+    [1390601379] = "combat%20warriors",
+    [7326934954] = "99nighy",
+    [6858584271] = "philly",
+    [10737656087] = "bronx",
+    [5674379281] = "bronx",
+    [8842026570] = "bronx",
+}
+
+local PLACES = {
+    [80681221431821] = "practical", [137269396533485] = "practical", [119587547774646] = "practical",
+    [115491614485922] = "practical", [78438427735992] = "practical", [138505112166361] = "practical",
+    [115776365257536] = "practical",
+    [72035145778779] = "realstic", [134449897209783] = "realstic",
+    [14055684761] = "motion", [14674993685] = "motion", [18512664378] = "motion",
+    [18553264639] = "motion", [107913095177628] = "motion",
+    [14259168147] = "legends", [14386691987] = "legends",
+    [113191753203169] = "clamity", [92364864530407] = "clamity",
+    [106602008843053] = "clamity", [138430324294050] = "clamity",
+    [17698425045] = "fisa", [118758941554698] = "fisa", [86098085533596] = "fisa",
+    [4282985734] = "combat%20warriors", [11979315221] = "combat%20warriors",
+    [79546208627805] = "99nighy", [126509999114328] = "99nighy",
+    [130700367963690] = "philly",
+    [128899661081075] = "bronx", [18642421777] = "bronx", [16472538603] = "bronx", [106580416109883] = "bronx",
+}
+
+local env = (getgenv and getgenv()) or _G
+if env.NazuroLoaderBusy then return end
+env.NazuroLoaderBusy = true
+task.delay(5, function() env.NazuroLoaderBusy = nil end)
+
+if not game:IsLoaded() then game.Loaded:Wait() end
+
+local function run(name)
+    for attempt = 1, 3 do
+        local ok, src = pcall(game.HttpGet, game, REPO .. name, true)
+        if ok and type(src) == "string" then
+            local fn = #src > 50 and loadstring(src)
+            if not fn then return false end
+            task.spawn(fn)
+            return true
+        end
+        task.wait(attempt)
+    end
+    return false
+end
+
+local name = UNIVERSES[game.GameId] or PLACES[game.PlaceId] or UNIVERSAL
+if not run(name) and name ~= UNIVERSAL then
+    run(UNIVERSAL)
+end
